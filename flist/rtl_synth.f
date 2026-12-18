@@ -1,0 +1,11 @@
+rtl/alu.sv
+rtl/controller.sv
+rtl/extend.sv
+rtl/flopenr.sv
+rtl/flopr.sv
+rtl/mux3.sv
+rtl/mux4.sv
+rtl/regfile.sv
+rtl/datapath.sv
+rtl/mux2.sv
+rtl/riscv_mini.sv

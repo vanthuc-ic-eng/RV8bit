@@ -1,0 +1,13 @@
+{
+  "profile": "rv8-multicycle-100MHz-fe12-v1",
+  "clock_ns": 10.0,
+  "worst_setup_min_ns": 0.0,
+  "worst_hold_min_ns": 0.0,
+  "tns_ns": 0.0,
+  "max_timing_violations": 0,
+  "max_electrical_violations": 0,
+  "area_budget_um2": null,
+  "power_budget_uw": null,
+  "zero_wait_extra_cycles": 0,
+  "regression_failures": 0
+}

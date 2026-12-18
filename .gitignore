@@ -1,0 +1,8 @@
+/build/
+/openlane/runs/
+__pycache__/
+*.pyc
+*.vcd
+*.fst
+*.vvp
+*.log

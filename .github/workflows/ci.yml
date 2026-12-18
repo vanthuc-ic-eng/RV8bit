@@ -1,0 +1,39 @@
+name: RV8bit Front-end
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog verilator yosys g++ make
+      - run: make test JOBS=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          path: |
+            build/run.log
+            build/check.log
+            build/dv/*.log
+            build/dv/cases/*.log
+            build/formal/*.log
+  ppa:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog verilator yosys g++ make zstd
+      - run: make setup-fe
+      - run: make ppa JOBS=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-ppa
+          path: build/
