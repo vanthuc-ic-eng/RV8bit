@@ -1,8 +1,40 @@
+t # Build and tool output directories
 /build/
+**/build/
+**/runs/
+**/obj/
+**/coverage/
+**/post_layout/
+**/.cache/
+
+# OpenLane/OpenROAD and temporary tool files
 /openlane/runs/
-__pycache__/
-*.pyc
+*.log
+*.tmp
+*.bak
+*.sdf
+*.spef
+*.saif
+*.sqlite
+
+# HDL/simulation outputs
 *.vcd
 *.fst
 *.vvp
-*.log
+*.ghw
+*.wlf
+*.jou
+*.pb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~

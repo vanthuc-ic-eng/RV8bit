@@ -1,4 +1,4 @@
-# RV8bit — Chỉnh bảng số liệu tại chỗ trên web hiện có
+t # RV8bit — Chỉnh bảng số liệu tại chỗ trên web hiện có
 
 Đây là yêu cầu thay thế toàn bộ hướng dẫn cũ. Hãy sửa trực tiếp bản web local, kiểm tra rồi dừng. **Giữ nguyên form hiện tại.** Chỉ chỉnh các bảng, cách mở nguồn và bổ sung ít ảnh. Rà soát nội dung theo trình tự dưới đây.
 
