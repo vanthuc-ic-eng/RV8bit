@@ -1,4 +1,4 @@
-read_db /pd/build/grt.odb
+read_db /pd/build/drt.odb
 
 set pdk /sky-pdk/sky130A/libs.ref/sky130_fd_sc_hd
 
