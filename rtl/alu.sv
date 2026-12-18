@@ -6,21 +6,18 @@ module alu (
     output logic       zero_o
 );
 
-    logic sub, less;
-    logic [7:0] sum;
-    assign sub = (alu_ctrl_i == 3'b001) || (alu_ctrl_i == 3'b101);
-    assign sum = a_i + (b_i ^ {8{sub}}) + {7'b0, sub};
-    // For opposite signs the sign of A decides. Equal-sign subtraction fits.
-    assign less = (a_i[7] != b_i[7]) ? a_i[7] : sum[7];
-
     always_comb begin
         case (alu_ctrl_i)
-            3'b000, 3'b001: result_o = sum;
-            3'b010: result_o = a_i & b_i;
-            3'b011: result_o = a_i | b_i;
-            3'b101: result_o = {7'b0, less};
+            3'b000:  result_o = a_i + b_i;                                  
+            3'b001:  result_o = a_i - b_i;                              
+            3'b010:  result_o = a_i & b_i;                       
+            3'b011:  result_o = a_i | b_i;                
+            3'b101:  result_o = ($signed(a_i) < $signed(b_i)) ? 8'd1 : 8'd0; 
             default: result_o = 8'd0;
         endcase
     end
+
     assign zero_o = (result_o == 8'd0);
-endmodule
+
+endmodule 
+

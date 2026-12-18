@@ -42,7 +42,7 @@ Min/max I/O, reset và tải là giả định thí nghiệm. Trước tích h�
 
 Thứ tự này dành riêng cho flow đã khóa. Tên lệnh quyết định điểm dừng. Log in các dòng Skipping step sau bước 12 là bình thường. Mỗi thư mục bước phải có state_out.json. Cấu hình liệt kê chín tổ hợp nom/min/max với ba PVT. Trước layout, OpenLane loại file timing trùng nên chỉ chạy ba PVT độc lập, lưu dưới nom_*. Script yêu cầu đủ cả ba.
 
-Sau flow, syn/ports.tcl đọc lại netlist, cùng SDC và Liberty bằng OpenSTA. Lệnh này không thay cell, không bổ sung bước PD. Chạy max/min với -from trên từng ready và -to trên từng valid. Truy vấn global phải khớp với bước 12 trong 0,00001 ns. Bảng ports.csv lấy slack nhỏ nhất trong các đường in ra của mỗi truy vấn.
+Sau flow, syn/ports.tcl đọc lại netlist, cùng SDC và Liberty bằng OpenSTA. Lệnh này không thay cell, không bổ sung bước PD. Chạy max/min với -from trên từng ready và -to trên từng valid. Truy vấn global phải khớp với bước 12 trong 0,00001 ns. Mỗi truy vấn giữ nguyên max/min .rpt và kiểm tra có slack hữu hạn.
 
 ## Quy tắc quyết định
 

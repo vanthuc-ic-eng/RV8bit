@@ -37,20 +37,11 @@ def run(exe, folder, test, mode, seed):
     mem = ops.count(8) + ops.count(9)
     ctrl = ops.count(10) + ops.count(11)
     require(mem == row["loads"]+row["stores"] and ctrl == row["controls"], "event counts")
-    # Each stream fills IF once. Last blocked X has no following refill.
     streams = 64 if test == "offsets" else 1
     require(row["resets"] == streams, "stream count")
-    # Read operands from the architectural RF before BEQ. Offset +2 can
-    # produce the fall-through PC even on a taken branch.
-    last = events[-1][1]
-    prev = events[-2][3] if n > 1 else 0
-    a = (prev >> (8*((last>>6)&7))) & 255
-    b = (prev >> (8*((last>>3)&7))) & 255
-    terminal = streams if ops[-1] in (8,9,11) or (ops[-1]==10 and a==b) else 0
-    blocking = mem + ops.count(11) + row["taken"]
-    nominal = n + streams + blocking - terminal
-    if mode == "zero":
-        require(row["overlap"] == n-streams-blocking+terminal, f"IF overlap {prefix}")
+    cost = (4,4,4,4,4,4,2,2,5,4,3,3,2,2,2,2)
+    nominal = sum(cost[op] for op in ops)
+    require(row["overlap"] == 0, "multicycle retires before next fetch")
     require(row["cycles"] == nominal+row["wait_i"]+row["wait_d"], f"cycle mismatch {prefix}")
     k = MODES[mode]
     if k is not None:
@@ -83,4 +74,4 @@ if __name__ == "__main__":
     rows = suite("build/dv/obj/Vtb", ROOT)
     print(f"PASS {len(rows)} cases, {sum(r['instructions'] for r in rows)} instructions, "
           f"{sum(r['cycles'] for r in rows)} cycles")
-    print("Mandatory bins: 16 opcodes, RAW, control, wrap, offsets, IF overlap, IF/LB/SB reset")
+    print("Mandatory bins: 16 opcodes, RAW, control, wrap, offsets, no IF overlap, IF/LB/SB reset")

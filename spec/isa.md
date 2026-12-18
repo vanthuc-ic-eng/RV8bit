@@ -1,4 +1,4 @@
-# RV8bit · ISA và pipeline IF/X
+# RV8bit · ISA gốc và FSM multicycle
 
 RV8bit dùng ISA riêng, không tương thích RISC-V chuẩn. Một từ lệnh rộng 16 bit, địa chỉ byte 8 bit. IMEM và DMEM có không gian địa chỉ riêng. Bản này chỉ tổng hợp lõi. Đơn vị tích hợp cung cấp bộ nhớ. Tám thanh ghi 8 bit đều ghi được, kể cả r0. Reset đặt PC và các thanh ghi về 0.
 
@@ -16,28 +16,37 @@ Gọi p là địa chỉ byte của từ lệnh vừa được chấp nhận. L�
 | S | Ghép {instr[11:9], instr[2:0]} rồi mở rộng dấu 6 bit |
 | J | instr[7:0] tuyệt đối |
 
-| op hex | Lệnh | Tác động | Khoảng cách giữa hai fetch thành công khi không chờ |
+| op hex | Lệnh | Tác động | Chu kỳ không chờ |
 |---|---|---|---:|
-| 0 | ADD | R[rd] ← a + b | 1 |
-| 1 | SUB | R[rd] ← a − b | 1 |
-| 2 | SLT | R[rd] ← 1 nếu signed(a) < signed(b), còn lại 0 | 1 |
-| 3 | ADDI | R[rd] ← a + I | 1 |
-| 4 | AND | R[rd] ← a & b | 1 |
-| 5 | OR | R[rd] ← a OR b | 1 |
-| 8 | LB | R[rd] ← DMEM[a + I] | 2 |
-| 9 | SB | DMEM[a + S] ← b | 2 |
-| A | BEQ | Nếu a = b, PC ← p + S | 1 nếu không nhảy, 2 nếu nhảy |
-| B | J | PC ← J | 2 |
-| 6, 7, C–F | Dành riêng | Không ghi RF/DMEM | 1 |
+| 0 | ADD | R[rd] ← a + b | 4 |
+| 1 | SUB | R[rd] ← a − b | 4 |
+| 2 | SLT | R[rd] ← 1 nếu signed(a) < signed(b), còn lại 0 | 4 |
+| 3 | ADDI | R[rd] ← a + I | 4 |
+| 4 | AND | R[rd] ← a & b | 4 |
+| 5 | OR | R[rd] ← a OR b | 4 |
+| 8 | LB | R[rd] ← DMEM[a + I] | 5 |
+| 9 | SB | DMEM[a + S] ← b | 4 |
+| A | BEQ | Nếu a = b, PC ← p + S | 3 |
+| B | J | PC ← J | 3 |
+| 6, 7, C–F | Dành riêng | Hành vi hiện tại quay về fetch sau decode, không ghi RF/DMEM | 2 |
 
-## Hai tầng IF và X của v0.1.1
+Không dùng mã dành riêng làm lệnh ứng dụng. Khi tính CPI của bài kiểm tra directed cần lưu ý có cả mã dành riêng. Workload mixed chỉ dùng 10 opcode hợp lệ.
 
-IF giải mã song song với nhận lệnh. Tại i_fire, CPU lưu các trường điều khiển, thanh ghi đích và hai địa chỉ đọc one-hot. Với BEQ, IF tính trước p + S từ đúng PC của lệnh, cộng modulo 256. Với J lưu địa chỉ tuyệt đối. Với ADDI hoặc truy cập bộ nhớ lưu immediate đã mở rộng. Các đầu dò PC và instruction đầy đủ nằm trong testbench. Không có tầng giải mã bổ sung.
+## Đường đi trong bộ điều khiển
 
-X đọc RF, chạy ALU, so sánh BEQ, tính địa chỉ dữ liệu và commit theo loại lệnh. valid_q bảo vệ các trường chưa reset. Một slot X chỉ hoàn tất một lần. RF ghi cạnh lên và đọc tổ hợp nên lệnh kế tiếp thấy kết quả vừa ghi.
+Mọi lệnh đi qua S0 FETCH rồi S1 DECODE. S0 chỉ chụp IR, OldPC và tăng PC ở cạnh nhận lệnh. S1 nạp toán hạng và tính OldPC + immediate qua ALU chung. BEQ dùng lại kết quả này từ ALUOut cho địa chỉ đích, đồng thời ALU trừ a − b để điều khiển PCWrite.
 
-- ALU, mã dự phòng và BEQ không nhảy cho phép nhận lệnh mới ngay tại cạnh retire. Nếu IF phải chờ, lệnh cũ vẫn kết thúc và X trống.
-- J hoặc BEQ nhảy chặn IF khi chuyển PC sang đích. Không phát yêu cầu sai đường. Kể cả BEQ có offset +2, hướng nhảy quyết định chi phí.
-- X của LB/SB dùng bộ cộng địa chỉ riêng. Khi DMEM đã sẵn sàng, d_fire và retire diễn ra ở cạnh cuối chu kỳ X đầu tiên. Khi chờ, giữ bộ chọn RF, immediate, rd và hướng. Không ghi RF trong lúc chờ. Dữ liệu địa chỉ và store vì thế vẫn ổn định. Chỉ có một giao dịch toàn lõi.
+| Nhóm | Sau S1 | Cạnh có tác động kiến trúc |
+|---|---|---|
+| R | S6 EXECUTER → S7 ALUWB | Cuối S7 ghi RF |
+| ADDI | S8 EXECUTEI → S7 ALUWB | Cuối S7 ghi RF |
+| LB | S2 MEMADR → S3 MEMREAD → S4 MEMWB | Cuối S3 chụp byte khi nhận. Cuối S4 ghi RF |
+| SB | S2 MEMADR → S5 MEMWRITE | Cuối S5 khi nhận mới ghi bộ nhớ |
+| BEQ | S10 BEQ | Cuối S10 khi bằng nhau mới đổi PC |
+| J | S9 JUMP | Cuối S9 lấy địa chỉ tuyệt đối |
 
-Một đoạn chạy từ reset đến retire cuối cần N + 1 + M + T − B + W chu kỳ. N là số lệnh, M là số LB/SB, T là tổng J và BEQ taken. B bằng 1 khi lệnh cuối thuộc M hoặc T vì không cần refill tiếp. W là số lần chờ của các giao dịch thuộc đoạn. Với nhiều đoạn, cộng từng đoạn và bỏ cạnh reset cùng giao dịch hủy. Ba ADD liên tiếp không chờ cần 4 chu kỳ. Năm lệnh đầu của registered_mem_tb gồm ADDI, SB, LB, ADD, SB cần 8 chu kỳ không chờ, hoặc 16 khi mỗi lần đọc lệnh và truy cập dữ liệu chờ một chu kỳ.
+CPU có thể ở S0, S3, S5 nhiều chu kỳ. Mỗi cạnh valid = 1 và ready = 0 cộng đúng một chu kỳ. Reset giữa lệnh hủy lệnh chưa xong. Không có pipeline, forwarding hay lệnh đang thực hiện song song.
+
+## Ví dụ chạy tay
+
+Xem dv/models/registered_mem_tb.sv. Sau reset r0 = 0. Chương trình 3215, 900B, 8403, 0650, 901C, B00A lần lượt ghi r1 = 21, lưu 21 vào RAM[3], nạp r2 từ RAM[3], cộng r3 = 42, lưu 42 vào RAM[4], sau đó tự nhảy tại PC = 10. Năm lệnh đầu cần 21 chu kỳ nếu không chờ. Slave trả sau một chu kỳ cho từng yêu cầu nên cộng thêm 5 fetch và 3 giao dịch dữ liệu, tổng cộng 29 cạnh hoạt động trước vòng lặp J.

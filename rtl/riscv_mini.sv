@@ -13,33 +13,56 @@ module riscv_mini (
     input  logic [7:0]  dmem_rdata_i
 );
 
-    logic i_fire, d_fire, reg_write, redirect;
-    logic use_imm, load, equal;
-    logic [3:0] op;
+    logic       pc_write, ir_write, reg_write, zero;
+    logic [1:0] imm_src, alu_src_a, alu_src_b, result_src;
     logic [2:0] alu_ctrl;
-    logic [1:0] imm_src;
+    logic [3:0] op;
 
-    assign i_fire = imem_valid_o && imem_ready_i;
-    assign d_fire = dmem_valid_o && dmem_ready_i;
+    // Single phase completion. A held write is a request, not a write pulse.
+    logic imem_fire, dmem_fire;
+    assign imem_fire = imem_valid_o && imem_ready_i;
+    assign dmem_fire = dmem_valid_o && dmem_ready_i;
 
     controller u_controller (
-        .clk_i(clk_i), .rst_ni(rst_ni), .op_i(op), .equal_i(equal),
-        .imem_fire_i(i_fire), .dmem_fire_i(d_fire),
-        .imem_valid_o(imem_valid_o), .dmem_valid_o(dmem_valid_o),
-        .mem_write_o(dmem_we_o),
-        .reg_write_o(reg_write), .redirect_o(redirect),
-        .use_imm_o(use_imm), .load_o(load),
-        .imm_src_o(imm_src), .alu_ctrl_o(alu_ctrl)
+        .imem_valid_o (imem_valid_o),
+        .dmem_valid_o (dmem_valid_o),
+        .imem_fire_i  (imem_fire),
+        .dmem_fire_i  (dmem_fire),
+        .clk_i        (clk_i),
+        .rst_ni       (rst_ni),
+        .op_i         (op),
+        .zero_i       (zero),
+        .pc_write_o   (pc_write),
+        .mem_write_o  (dmem_we_o),
+        .ir_write_o   (ir_write),
+        .reg_write_o  (reg_write),
+        .imm_src_o    (imm_src),
+        .alu_src_a_o  (alu_src_a),
+        .alu_src_b_o  (alu_src_b),
+        .result_src_o (result_src),
+        .alu_ctrl_o   (alu_ctrl)
     );
+
     datapath u_datapath (
-        .mem_i(dmem_valid_o), .store_i(dmem_we_o),
-        .clk_i(clk_i), .rst_ni(rst_ni), .imem_fire_i(i_fire),
-        .reg_write_i(reg_write),
-        .redirect_i(redirect),
-        .use_imm_i(use_imm), .load_i(load), .imm_src_i(imm_src),
-        .alu_ctrl_i(alu_ctrl), .fetch_op_o(op), .equal_o(equal),
-        .imem_addr_o(imem_addr_o), .imem_rdata_i(imem_rdata_i),
-        .dmem_addr_o(dmem_addr_o), .dmem_wdata_o(dmem_wdata_o),
-        .dmem_rdata_i(dmem_rdata_i)
+        .load_accept_i (dmem_fire && !dmem_we_o),
+        .addr_hold_i   (dmem_valid_o && !dmem_ready_i),
+        .clk_i        (clk_i),
+        .rst_ni       (rst_ni),
+        .pc_write_i   (pc_write),
+        .ir_write_i   (ir_write),
+        .reg_write_i  (reg_write),
+        .imm_src_i    (imm_src),
+        .alu_src_a_i  (alu_src_a),
+        .alu_src_b_i  (alu_src_b),
+        .result_src_i (result_src),
+        .alu_ctrl_i   (alu_ctrl),
+        .op_o         (op),
+        .zero_o       (zero),
+        .imem_addr_o  (imem_addr_o),
+        .imem_rdata_i (imem_rdata_i),
+        .dmem_addr_o  (dmem_addr_o),
+        .dmem_wdata_o (dmem_wdata_o),
+        .dmem_rdata_i (dmem_rdata_i)
     );
+
 endmodule

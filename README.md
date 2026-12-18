@@ -1,6 +1,6 @@
-# RV8bit · IF/X · Front-end 100 MHz
+# RV8bit · v0.0.0 · Baseline multicycle + handshake · Front-end 100 MHz
 
-Lõi CPU hai tầng IF/X, ISA riêng 8 bit, lệnh 16 bit, hai giao tiếp Harvard valid/ready. Mỗi checkout đo chính RTL của checkout đó bằng một bộ DV, synthesis và power độc lập. Không có bộ nhớ trong lõi, SoC hay layout.
+Lõi CPU multicycle gốc gồm FSM 11 trạng thái, ALU dùng chung và RF 8×8, ISA riêng 8 bit với lệnh 16 bit, hai giao tiếp Harvard valid/ready. Mỗi checkout đo chính RTL của checkout đó bằng một bộ DV, synthesis và power độc lập. Không có bộ nhớ trong lõi, SoC hay layout.
 
 ## Chạy
 
@@ -57,6 +57,6 @@ Git không tự dọn các file bị ignore khi switch. Nếu dùng một checko
 
 Có thể dùng `git worktree add ../RV8bit-baseline <branch-baseline>` để mở checkout độc lập; mỗi worktree có build riêng. Không chép dữ liệu sinh từ worktree này sang worktree khác. Khi muốn so sánh, đọc cùng loại report trực tiếp ở hai worktree. Không bắt buộc có tag hay kết nối GitHub để chạy.
 
-make ppa PASS có nghĩa là DV/formal giới hạn, structural checks, timing/electrical FE12 và gate activity đạt. Area, power và CPI là số đo theo workload, chưa có ngân sách nghiệm thu riêng. Kết quả dừng ở OpenROAD.STAPrePNR, chưa có floorplan, CTS, ký sinh route hoặc physical sign-off. Cần xác nhận ngân sách I/O bộ nhớ và reset khi tích hợp.
+make ppa PASS có nghĩa là DV/formal giới hạn, structural checks, timing/electrical FE12 và gate activity đạt. Area, power và CPI là số đo theo workload, chưa có ngân sách nghiệm thu riêng. Với mã baseline này, FE12 tại 100 MHz có thể không đạt. make ppa vẫn chạy power nếu netlist hợp lệ, ghi log rồi trả exit code khác 0 khi timing/electrical FAIL. Giữ 10 ns để thấy điểm yếu thật. Kết quả dừng ở OpenROAD.STAPrePNR, chưa có floorplan, CTS, ký sinh route hoặc physical sign-off. Cần xác nhận ngân sách I/O bộ nhớ và reset khi tích hợp.
 
 Tài liệu: [ISA](spec/isa.md), [Protocol](spec/protocol.md), [DV](doc/verification.md), [FE12 và PPA](doc/frontend.md), [Nguồn](SOURCE.md).

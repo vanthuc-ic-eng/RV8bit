@@ -17,18 +17,16 @@ module tb (
         .dmem_addr_o, .dmem_wdata_o, .dmem_rdata_i, .dmem_we_o,
         .imem_valid_o, .imem_ready_i, .dmem_valid_o, .dmem_ready_i
     );
-    // The optimized machine carries decoded fields. These tags are DV only.
-    always_ff @(posedge clk_i) begin
-        if (dut.i_fire) begin
-            pc_o <= imem_addr_o;
-            instr_o <= imem_rdata_i;
-        end
-    end
+    // Observe the multicycle instruction and old PC until retirement.
+    assign pc_o = dut.u_datapath.old_pc_q;
+    assign instr_o = dut.u_datapath.instr_q;
     assign write_addr_o = dut.u_datapath.u_regfile.waddr_i;
     assign write_data_o = dut.u_datapath.u_regfile.wdata_i;
-    // Before retirement, the fetch PC already holds the fall-through address.
-    assign retire_o = dut.u_controller.retire;
-    assign next_pc_o = dut.redirect ? dut.u_datapath.target : imem_addr_o;
+    // Architectural retirement points for the multicycle FSM.
+    wire [3:0] state = dut.u_controller.state_q;
+    assign retire_o = rst_ni && (dut.reg_write || (dmem_we_o && dmem_ready_i) ||
+        state == 9 || state == 10 || (state == 1 && dut.u_controller.next_state_d == 0));
+    assign next_pc_o = dut.pc_write ? dut.u_datapath.result : imem_addr_o;
     assign write_o = dut.reg_write;
     for (genvar i=0; i<8; ++i) begin : g_rf
         assign rf_o[i*8 +: 8] = dut.u_datapath.u_regfile.regs[i];
