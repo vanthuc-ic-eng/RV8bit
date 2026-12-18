@@ -22,6 +22,11 @@ Nếu đã có Docker image và PDK đúng revision, bỏ qua setup. Có thể �
 | make clean | Xóa build và openlane/runs sinh cũ, bảo toàn PDK ngoài project |
 | make doctor | Kiểm tra PDK và tool image |
 | make check | Kiểm tra SHA-256 điều kiện FE12 đã khóa |
+| make coverage | 40 ca instrumented; dữ liệu line/branch/toggle và retire opcode |
+| make lec | FE12 rồi EQY; báo rõ partition chưa chứng minh |
+| make verify-fe | DV, FE12, power, coverage, LEC và bảng nghiệm thu trong một build |
+| make release VERSION=... | Chạy toàn bộ nghiệm thu FE; chỉ đóng gói khi acceptance PASS |
+| make verify-pd-input FE_RELEASE=/đường/dẫn/tuyệt/đối | Kiểm tra hash và trạng thái gói FE đã nghiệm thu, không chạy backend |
 
 Mỗi lệnh chạy bắt đầu từ build trống. Mỗi lần chạy chỉ có một bộ kết quả. Khi thất bại, giữ các log từ lần chạy hiện tại và báo exit code khác 0. Không có RUN_TAG. Dùng các lệnh từ thư mục gốc repo.
 
@@ -44,6 +49,9 @@ Mỗi lệnh chạy bắt đầu từ build trống. Mỗi lần chạy chỉ c�
 | build/power/summary.rpt | Tổng hợp power và energy/instruction của chính netlist vừa synth |
 | build/power/*.rpt | OpenSTA report_power cho từng workload |
 | build/power/*.gate.log, *.vcd | Kiểm tra giao dịch và waveform dùng cho power |
+| build/coverage/summary.rpt, holes.rpt | Coverage đo được và điểm còn mở |
+| build/lec/summary.rpt | Phạm vi proof EQY và partition còn mở |
+| build/acceptance.rpt | Kết luận từng gate theo policy DRAFT |
 
 OpenLane sinh thêm các tệp state/config JSON, script Tcl, SDF và intermediate theo yêu cầu công cụ. Giữ nguyên chúng trong bước tương ứng. Không tạo dashboard HTML, bảng so sánh tự động, database run hay thư mục lịch sử.
 
@@ -60,3 +68,10 @@ Có thể dùng `git worktree add ../RV8bit-baseline <branch-baseline>` để m�
 make ppa PASS có nghĩa là DV/formal giới hạn, structural checks, timing/electrical FE12 và gate activity đạt. Area, power và CPI là số đo theo workload, chưa có ngân sách nghiệm thu riêng. Kết quả dừng ở OpenROAD.STAPrePNR, chưa có floorplan, CTS, ký sinh route hoặc physical sign-off. Cần xác nhận ngân sách I/O bộ nhớ và reset khi tích hợp.
 
 Tài liệu: [ISA](spec/isa.md), [Protocol](spec/protocol.md), [DV](doc/verification.md), [FE12 và PPA](doc/frontend.md), [Nguồn](SOURCE.md).
+
+Policy nghiệm thu đầy đủ vẫn là DRAFT tại `spec/release_policy.json`.
+`make release VERSION=...` dùng cùng chuỗi nghiệm thu đầy đủ như
+`make verify-fe`, rồi chỉ xuất gói `FE_RELEASE_ACCEPTED` khi mọi gate bắt buộc
+PASS. Gói bàn giao giữ netlist, SDC, cấu hình, nguồn, hash và bằng chứng của
+cùng run. Hiện LEC toàn phần, functional cross coverage, STA bổ sung và
+policy DRAFT còn chặn release. Các lệnh backend đã tạm dừng theo phạm vi FE.

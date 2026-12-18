@@ -1,0 +1,11 @@
+Verilator coverage: 40 cases; RTL files: 6
+LCOV categories are tool native; no independent branch claim.
+Preprocessor/SCL variant: default flist/rtl_synth.f simulation branch.
+Toggle directional semantics: see raw merged.dat; not normalized.
+rtl/alu.sv: {'v_toggle': {'hit': 38, 'total': 38}, 'v_line': {'hit': 5, 'total': 6}}
+rtl/controller.sv: {'v_toggle': {'hit': 34, 'total': 34}, 'v_line': {'hit': 8, 'total': 8}, 'v_branch': {'hit': 2, 'total': 2}}
+rtl/datapath.sv: {'v_toggle': {'hit': 190, 'total': 190}, 'v_line': {'hit': 4, 'total': 4}, 'v_branch': {'hit': 8, 'total': 8}}
+rtl/extend.sv: {'v_line': {'hit': 4, 'total': 5}, 'v_toggle': {'hit': 22, 'total': 23}}
+rtl/regfile.sv: {'v_toggle': {'hit': 110, 'total': 110}, 'v_line': {'hit': 2, 'total': 2}, 'v_branch': {'hit': 2, 'total': 2}}
+rtl/riscv_mini.sv: {'v_toggle': {'hit': 71, 'total': 71}}
+Functional completion: BLOCKED (mandatory cross bins remain uninstrumented).

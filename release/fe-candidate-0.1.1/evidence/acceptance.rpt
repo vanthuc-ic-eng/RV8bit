@@ -1,0 +1,51 @@
+FE acceptance: BLOCKED
+Policy: draft-1 / DRAFT
+ID | actual | unit | limit | status | evidence | reason
+nom_ff_n40C_1v95.setup_ws_ns | 5.243956084460885 | ns | >=2.0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.hold_ws_ns | 0.07617923174562925 | ns | >=0.0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.setup_tns_ns | 0 | ns | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.hold_tns_ns | 0 | ns | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.setup_vios | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.hold_vios | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.cap | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.slew | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.fanout | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.structural_errors | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ff_n40C_1v95.check_warnings | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ff_n40C_1v95 | 
+nom_ss_100C_1v60.setup_ws_ns | 2.4843399152167063 | ns | >=2.0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.hold_ws_ns | 0.756486505960399 | ns | >=0.0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.setup_tns_ns | 0 | ns | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.hold_tns_ns | 0 | ns | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.setup_vios | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.hold_vios | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.cap | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.slew | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.fanout | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.structural_errors | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_ss_100C_1v60.check_warnings | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_ss_100C_1v60 | 
+nom_tt_025C_1v80.setup_ws_ns | 4.969414354007278 | ns | >=2.0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.hold_ws_ns | 0.25290029120040536 | ns | >=0.0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.setup_tns_ns | 0 | ns | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.hold_tns_ns | 0 | ns | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.setup_vios | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.hold_vios | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.cap | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.slew | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.fanout | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.structural_errors | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+nom_tt_025C_1v80.check_warnings | 0 | count | =0 | PASS | build/fe/12-openroad-staprepnr/nom_tt_025C_1v80 | 
+mapped_area | 7567.2576 | um2 | <=7613.24 | PASS | build/fe/criteria.rpt | 
+mixed_cpi | 1.3663333333333334 | cycle/instruction | <=1.5 | PASS | build/power/summary.rpt | 
+weighted_power | 0.8239207535972188 | mW | <=0.8307 | PASS | build/power/summary.rpt | 
+mixed_energy | 11.25750389665 | pJ/instruction | <=17.16 | PASS | build/power/summary.rpt | 
+DV.40 | 40 cases | cases | 40 | PASS | build/dv/regress.log | 
+coverage.40 | 40 | cases | 40 | PASS | build/coverage/summary.rpt | 
+coverage.v_line | 0.92 | fraction | >=0.95 (DRAFT) | BLOCKED | build/coverage/summary.rpt | below proposed threshold; draft has no approved gate
+coverage.v_branch | 1.0 | fraction | >=0.9 (DRAFT) | PASS | build/coverage/summary.rpt | 
+coverage.v_toggle | 0.9978540772532188 | fraction | >=0.9 (DRAFT) | PASS | build/coverage/summary.rpt | 
+coverage.functional | - | - | required | BLOCKED | build/coverage/holes.rpt | 37 observed bins; mandatory control/reset/payload crosses remain uninstrumented
+LEC.full | - | - | required | BLOCKED | build/lec/summary.rpt | EQY partitions reported proven=13, failed=50; see witness before calling mismatch.
+STA.constraint_queries | 43/43 | checks | all MET | PASS | build/fe/checks/summary.rpt | 
+STA.extended | - | - | required | BLOCKED | build/fe/checks/summary.rpt | full async arc/pulse-width and endpoint inventory incomplete
+integration | - | - | required | BLOCKED | - | memory budget, reset release, DFT profile and owner contract pending
+policy.approval | - | - | required | BLOCKED | spec/release_policy.json | owner has not approved draft thresholds

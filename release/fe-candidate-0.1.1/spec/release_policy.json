@@ -1,0 +1,18 @@
+{
+  "version": "draft-1",
+  "approval": "DRAFT",
+  "owner": null,
+  "scope": "RV8bit pipeline IF/X FE candidate, SKY130 HD 100 MHz",
+  "units": {"time": "ns", "area": "um2", "power": "mW", "energy": "pJ/instruction"},
+  "limits": {
+    "setup_ws_min_ns": 2.0,
+    "hold_ws_min_ns": 0.0,
+    "max_tns_ns": 0.0,
+    "max_violations": 0,
+    "area_max_um2": 7613.24,
+    "mixed_cpi_max": 1.5,
+    "weighted_power_max_mw": 0.8307,
+    "energy_max_pj_instruction": 17.16
+  },
+  "notes": "Proposed review thresholds from RV8bit_AGENT_FE_RELEASE_PD.md; approval and integration contract pending."
+}

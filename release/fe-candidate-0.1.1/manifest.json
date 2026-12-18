@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "FE_RELEASE_CANDIDATE",
+  "ready_for_pd": false,
+  "version": "fe-candidate-0.1.1",
+  "top": "riscv_mini",
+  "branch": "v0.1.0/pipeline_upgrade",
+  "commit": "a59a4f962d252d8adddf6b66cdf2bbed30a0c62c",
+  "dirty_source": true,
+  "source_sha256": "346cdceee53e836e84f3f0d5765801d769f82eb8444dde5a3f89a2b243c88497",
+  "netlist_sha256": "bbeae6aa21fce7fef2daa6bb6b556ad990f4cecaf7850e6c1e10362a2d5d9a67",
+  "sdc_sha256": "998bb61f656cc032706c1197a79ad8c373c4816ec3970a0f7c789488398fc0bc",
+  "fe_lock_sha256": "3a399e5af8009d5bca4f70264d981c26c6e6285801baa7d8e2403b7d136f37d8",
+  "pdk_revision": "0fe599b2afb6708d281543108caf8310912f54af",
+  "docker_image": "ghcr.io/efabless/openlane2@sha256:1c85892f7e745780c4c6bf634205f53761e34e1eab124b057889975cc5908000",
+  "technology_views": {
+    "tech_lef": {
+      "host_path": "/home/nguyen-van-thuc/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef",
+      "sha256": "5de46c6f7c2cf82599b93d30a6459465f770f63c85b36182c672782219938519"
+    },
+    "cell_lef": {
+      "host_path": "/home/nguyen-van-thuc/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef",
+      "sha256": "3a3ea4e9d0973402702764d897659e52fe3d413eb48c306cd811de40a75264fa"
+    },
+    "liberty_tt_025C_1v80": {
+      "host_path": "/home/nguyen-van-thuc/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135"
+    },
+    "liberty_ss_100C_1v60": {
+      "host_path": "/home/nguyen-van-thuc/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib",
+      "sha256": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361"
+    },
+    "liberty_ff_n40C_1v95": {
+      "host_path": "/home/nguyen-van-thuc/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib",
+      "sha256": "fb61d91c55a7f85b1989e8149d040b13ba5e7f5478f5bf0c3c16c5da30720139"
+    }
+  },
+  "acceptance": "BLOCKED; see evidence/acceptance.rpt"
+}

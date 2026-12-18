@@ -1,0 +1,8 @@
+Full LEC: BLOCKED
+EQY exit 2
+EQY partitions reported proven=13, failed=50; see witness before calling mismatch.
+Scope: EQY SAT depth 12, partitioned with internal cutpoints; no full-design proof.
+Negative functional mutation: NOT_RUN (positive full proof unavailable).
+RTL files: 11; mapped netlist SHA256: bbeae6aa21fce7fef2daa6bb6b556ad990f4cecaf7850e6c1e10362a2d5d9a67
+Cell Liberty SHA256: 8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135
+Evidence: build/lec/proof.eqy, build/lec/proof.log, build/lec/proof/

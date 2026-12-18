@@ -1,6 +1,9 @@
 // Independent instruction model + transaction scoreboard, no RTL decoder calls.
 #include "Vtb.h"
 #include "verilated_vcd_c.h"
+#if VM_COVERAGE
+#include "verilated_cov.h"
+#endif
 #include <array>
 #include <cstdint>
 #include <cstdlib>
@@ -244,7 +247,11 @@ struct Bench {
 int main(int argc,char** argv){
     Verilated::commandArgs(argc,argv); Verilated::traceEverOn(true);
     if(argc!=5) return 2;
-    try{int seed=std::stoi(argv[3]);Bench b(seed,argv[2],argv[4]);b.run(argv[1],seed);}
+    try{int seed=std::stoi(argv[3]);Bench b(seed,argv[2],argv[4]);b.run(argv[1],seed);
+#if VM_COVERAGE
+        if(const char* path=std::getenv("RV8_COVERAGE_FILE")) VerilatedCov::write(path);
+#endif
+    }
     catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
     return 0;
 }

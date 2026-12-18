@@ -21,7 +21,9 @@
 | ALU | vét cạn | chung | 8 mã điều khiển × 256 × 256, cả zero flag |
 | Memory | chương trình cố định | hs | Slave đồng bộ trả sau một chu kỳ, kiểm tra RAM và số store |
 
-Các chế độ là zero, one, random (0..8), long (31 chu kỳ chờ liên tiếp mỗi giao dịch). IMEM bất biến trong từng đoạn giữa các reset. Mixed sinh ảnh lệnh trước khi chạy và giới hạn hướng nhảy để tránh các vòng lặp ngẫu nhiên quá ngắn. Đây là kiểm tra chức năng có các bin bắt buộc, chưa đo line/toggle coverage. Không suy ra hiệu năng ứng dụng từ random stream.
+Các chế độ là zero, one, random (0..8), long (31 chu kỳ chờ liên tiếp mỗi giao dịch). IMEM bất biến trong từng đoạn giữa các reset. Mixed sinh ảnh lệnh trước khi chạy và giới hạn hướng nhảy để tránh các vòng lặp ngẫu nhiên quá ngắn. Không suy ra hiệu năng ứng dụng từ random stream.
+
+`make coverage` chạy 40 ca với instrumentation Verilator, ghi dữ liệu từng ca ở `build/coverage/cases`, dữ liệu gộp ở `merged.dat` và `merged.info`, thống kê tại `summary.rpt`, các điểm chưa hit tại `holes.rpt`. Bộ đếm opcode dựa trên retire trace, còn các cross bin khác chưa được instrument và không được coi là PASS. `make lec` chạy EQY trên RTL hiện tại và mapped netlist FE12; `summary.rpt` ghi rõ số partition và giới hạn proof. `make verify-fe` chạy DV thường, FE12, power, coverage và LEC trong một build rồi ghi `build/acceptance.rpt`; mã thoát khác 0 nếu còn gate bị chặn. Policy `spec/release_policy.json` là DRAFT.
 
 ## Quản lý kết quả
 
@@ -37,7 +39,7 @@ make test và make ppa chỉ chạy mã nguồn trong checkout hiện tại bằ
 
 Để xem smoke waveform, chạy các lệnh dưới đây ở thư mục gốc. Chú ý make wave bắt đầu một lần chạy mới và xóa kết quả cũ. Nếu đang debug một regression hiện tại, đọc build/dv/cases trước.
 
-    WAVES=1 build/hs/Vtb mixed random 42 build/debug
+    WAVES=1 build/dv/obj/Vtb mixed random 42 build/debug
     gtkwave build/debug.vcd
 
 Đọc log và .retire trong build/dv/cases. Tìm cạnh valid && !ready, so địa chỉ với cạnh kế. Kiểm tra cạnh fire và đếm dmem_we_o && dmem_valid_o && dmem_ready_i. Cuối cùng so PC và RF sau lệnh. Nếu SAT có phản ví dụ, mở build/formal/protocol.vcd.

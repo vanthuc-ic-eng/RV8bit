@@ -1,5 +1,6 @@
 """Measure functional gate-level activity of this run's current netlist only."""
 from collections import Counter
+import json
 import math
 from pathlib import Path
 import re
@@ -94,6 +95,15 @@ def main():
     lines.append(f"Mixed total: {cy} cycles / {n} inst / CPI={cy/n:.6f}")
     lines.append(f"Mixed weighted power (mW): {1000*sum(r[1]*r[3] for r in mixed)/cy:.8f}")
     lines.append(f"Mixed energy (pJ/inst): {sum(r[2]*r[4] for r in mixed)/n:.6f}")
+    (OUT/"summary.json").write_text(json.dumps({
+        "clock_ns": 10, "corner": TT, "mixed_cycles": cy, "mixed_instructions": n,
+        "mixed_cpi": cy/n,
+        "weighted_power_mw": 1000*sum(r[1]*r[3] for r in mixed)/cy,
+        "energy_pj_instruction": 10*1000*sum(r[1]*r[3] for r in mixed)/n,
+        "cases": [{"name": r[0], "cycles": r[1], "instructions": r[2],
+                   "power_w": r[3], "energy_pj_instruction": r[4],
+                   "annotated_pins": r[8]} for r in results],
+    }, indent=2) + "\n")
     lines.append("PASS gate replay and pin annotation; power is an estimate, not a budget gate.")
     (OUT/"summary.rpt").write_text("\n".join(lines)+"\n")
     print("\n".join(lines))

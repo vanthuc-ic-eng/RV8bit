@@ -1,0 +1,7 @@
+FE12 criteria: PASS
+Pre-PnR, ideal clock, 10 ns. Area and power have no acceptance threshold.
+Cells: 615   Area (um^2): 7567.2576
+Corner                        Setup WS     Hold WS    Setup TNS    Hold TNS  Setup/Hold violations    Slew/Cap/Fanout   Issues
+nom_ff_n40C_1v95                5.243956    0.076179     0.000000    0.000000     0/0                0/0    /0       none
+nom_ss_100C_1v60                2.484340    0.756487     0.000000    0.000000     0/0                0/0    /0       none
+nom_tt_025C_1v80                4.969414    0.252900     0.000000    0.000000     0/0                0/0    /0       none

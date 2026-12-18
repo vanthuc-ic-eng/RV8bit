@@ -1,0 +1,4 @@
+rtl/alu.sv:22 v_line case | No DUT-level stimulus reaches ALU control 3'b100, 110 or 111; standalone ALU unit test exercises them without Verilator instrumentation. Review before any waiver.
+rtl/extend.sv:15 v_line case | Controller generates immediate modes 00, 01 and 10; default mode 11 is unreachable through the present top-level decoder. Review before any waiver.
+rtl/extend.sv:7 v_toggle unused_ok | unused_ok is tied low by its leading constant 0. This point cannot toggle in the present configuration. Review before any waiver.
+Other mandatory control/reset/payload cross bins: not instrumented; no waiver

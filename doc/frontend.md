@@ -42,7 +42,7 @@ Min/max I/O, reset và tải là giả định thí nghiệm. Trước tích h�
 
 Thứ tự này dành riêng cho flow đã khóa. Tên lệnh quyết định điểm dừng. Log in các dòng Skipping step sau bước 12 là bình thường. Mỗi thư mục bước phải có state_out.json. Cấu hình liệt kê chín tổ hợp nom/min/max với ba PVT. Trước layout, OpenLane loại file timing trùng nên chỉ chạy ba PVT độc lập, lưu dưới nom_*. Script yêu cầu đủ cả ba.
 
-Sau flow, syn/ports.tcl đọc lại netlist, cùng SDC và Liberty bằng OpenSTA. Lệnh này không thay cell, không bổ sung bước PD. Chạy max/min với -from trên từng ready và -to trên từng valid. Truy vấn global phải khớp với bước 12 trong 0,00001 ns. Bảng ports.csv lấy slack nhỏ nhất trong các đường in ra của mỗi truy vấn.
+Sau flow, syn/ports.tcl đọc lại netlist, cùng SDC và Liberty bằng OpenSTA. Lệnh này không thay cell, không bổ sung bước PD. Chạy max/min với -from trên từng ready và -to trên từng valid. Truy vấn global phải khớp với bước 12 trong 0,00001 ns. Các report gốc nằm ở `build/fe/ports/<corner>/*.rpt`.
 
 ## Quy tắc quyết định
 
@@ -60,3 +60,5 @@ build/fe/06-yosys-synthesis có stat.rpt, netlist và synthesis log. build/fe/12
 make ppa biên dịch netlist vừa map với model FUNCTIONAL của PDK, kiểm tra registered slave và phát lại năm vector đã được scoreboard kiểm tra. Bài ALU, smoke và mixed seed 1, 42, 72953 dùng bộ nhớ zero-wait. Kiểm kê cell và Liberty area, cấm cell trong no_synth.cells và drc_exclude.cells. VCD annotate đủ chân cell và 55 bit cổng top. Dùng clock 10 ns, TT 25°C, 1,80 V. Các *.rpt mỗi workload là output report_power gồm internal, switching, leakage. build/power/summary.rpt chứa CPI, công suất và năng lượng. Với P tính bằng mW thì E (pJ/lệnh) = P × 10 × cycles / instructions. Khi gộp mixed, lấy tổng năng lượng chia tổng thời gian hoặc tổng lệnh như tương ứng.
 
 Mô hình VCD chức năng chưa có SDF, clock tree hoặc RC đi dây. Chưa đo năng lượng memory ngoài lõi. Cùng workload và điều kiện PVT mới có thể đối chiếu giữa các Git checkout.
+
+`make verify-fe` dùng policy DRAFT riêng tại `spec/release_policy.json`; không đổi `spec/targets.json` hoặc 12 bước FE. Bảng `build/acceptance.rpt` đọc metric đầy đủ độ chính xác từ state OpenLane và `build/power/summary.json`. Trạng thái BLOCKED có thể xuất hiện khi thiếu LEC toàn phần, functional coverage, STA mở rộng hoặc phê duyệt chính sách. `make release VERSION=...` chạy lại cùng chuỗi nghiệm thu, và chỉ xuất gói `FE_RELEASE_ACCEPTED — READY_FOR_PD` khi toàn bộ gate bắt buộc PASS. Các bước backend không nằm trong lệnh này.

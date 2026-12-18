@@ -1,0 +1,48 @@
+Extended FE STA/constraint audit
+Pre-PnR ideal clock; read-only OpenSTA queries; no extra OpenLane step.
+clock_period_ns: MET
+uncertainty_ns: MET
+transition_ns: MET
+input_min_ns: MET
+input_max_ns: MET
+output_min_ns: MET
+output_max_ns: MET
+reset_min_ns: MET
+reset_max_ns: MET
+load_pf: MET
+max_slew_ns: MET
+max_cap_pf: MET
+max_fanout: MET
+set_false_path: MET
+set_multicycle_path: MET
+set_disable_timing: MET
+tt_025C_1v80.CLOCK_COUNT: MET
+tt_025C_1v80.PORT_COUNT: MET
+tt_025C_1v80.DATA_INPUT_COUNT: MET
+tt_025C_1v80.DATA_OUTPUT_COUNT: MET
+tt_025C_1v80.global.max: MET
+tt_025C_1v80.reset_recovery: MET
+tt_025C_1v80.global.min: MET
+tt_025C_1v80.reset_removal: MET
+tt_025C_1v80.check_setup: MET
+ss_100C_1v60.CLOCK_COUNT: MET
+ss_100C_1v60.PORT_COUNT: MET
+ss_100C_1v60.DATA_INPUT_COUNT: MET
+ss_100C_1v60.DATA_OUTPUT_COUNT: MET
+ss_100C_1v60.global.max: MET
+ss_100C_1v60.reset_recovery: MET
+ss_100C_1v60.global.min: MET
+ss_100C_1v60.reset_removal: MET
+ss_100C_1v60.check_setup: MET
+ff_n40C_1v95.CLOCK_COUNT: MET
+ff_n40C_1v95.PORT_COUNT: MET
+ff_n40C_1v95.DATA_INPUT_COUNT: MET
+ff_n40C_1v95.DATA_OUTPUT_COUNT: MET
+ff_n40C_1v95.global.max: MET
+ff_n40C_1v95.reset_recovery: MET
+ff_n40C_1v95.global.min: MET
+ff_n40C_1v95.reset_removal: MET
+ff_n40C_1v95.check_setup: MET
+Empty check_setup.rpt means OpenSTA emitted no warnings; query executed in each tool log.
+Reset recovery/removal top paths measured; full async arc inventory and pulse width: BLOCKED.
+All bit-level unconstrained endpoints/path groups: BLOCKED — requires endpoint inventory review.

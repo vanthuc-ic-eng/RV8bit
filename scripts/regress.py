@@ -1,5 +1,6 @@
 """Check the current RTL with an independent ISA scoreboard."""
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 
@@ -8,7 +9,7 @@ FIELDS = ("cycles instructions wait_i wait_d loads stores taken not_taken "
 TESTS = {"smoke": [1], "directed": [42], "hazards": [42], "boundary": [1], "offsets": [42],
          "alu": [1], "mixed": [1, 42, 72953], "reset": [42]}
 MODES = {"zero": 0, "one": 1, "random": None, "long": 31}
-ROOT = Path("build/dv/cases")
+ROOT = Path(os.getenv("RV8_CASE_DIR", "build/dv/cases"))
 
 
 def require(condition, why):
@@ -18,10 +19,16 @@ def require(condition, why):
 
 def run(exe, folder, test, mode, seed):
     prefix = folder / f"hs-{test}-{mode}-{seed}"
+    env=os.environ.copy()
+    if env.get("RV8_COVERAGE") == "1":
+        env["RV8_COVERAGE_FILE"] = str(prefix.with_suffix(".coverage.dat"))
     p = subprocess.run([exe, test, mode, str(seed), str(prefix)],
-                       text=True, capture_output=True, timeout=45)
+                       text=True, capture_output=True, timeout=45, env=env)
     prefix.with_suffix(".log").write_text(p.stdout+p.stderr)
     require(not p.returncode, f"FAIL {prefix}: {p.stdout}{p.stderr}")
+    if env.get("RV8_COVERAGE") == "1":
+        require(prefix.with_suffix(".coverage.dat").stat().st_size > 0,
+                f"missing instrumented coverage: {prefix}")
     line, = [line for line in p.stdout.splitlines() if line.startswith("RESULT ")]
     counts = dict(zip(FIELDS, map(int, line.split()[1:]), strict=True))
     trace = prefix.with_suffix(".retire").read_bytes()
@@ -80,7 +87,7 @@ def suite(exe, folder):
 
 if __name__ == "__main__":
     ROOT.mkdir(parents=True, exist_ok=False)
-    rows = suite("build/dv/obj/Vtb", ROOT)
+    rows = suite(os.getenv("RV8_DV_EXE", "build/dv/obj/Vtb"), ROOT)
     print(f"PASS {len(rows)} cases, {sum(r['instructions'] for r in rows)} instructions, "
           f"{sum(r['cycles'] for r in rows)} cycles")
     print("Mandatory bins: 16 opcodes, RAW, control, wrap, offsets, IF overlap, IF/LB/SB reset")
